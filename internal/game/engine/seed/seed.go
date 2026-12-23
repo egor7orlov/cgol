@@ -8,17 +8,17 @@ import (
 	"sync"
 )
 
-type Plane interface {
+type plane interface {
 	Dims() (h, w int)
 	GetCell(y, x int) bool
 }
 
-type PlaneManager interface {
-	Plane
+type planeManager interface {
+	plane
 	SetCell(y, x int, v bool)
 }
 
-func WriteRandomSeed(dst PlaneManager, cellChance float32) {
+func WriteRandomSeed(dst planeManager, cellChance float32) {
 	h, w := dst.Dims()
 
 	for y := range h {
@@ -28,7 +28,7 @@ func WriteRandomSeed(dst PlaneManager, cellChance float32) {
 	}
 }
 
-func WriteSeedFile(seedPath string, src Plane) error {
+func WriteSeedFile(seedPath string, src plane) error {
 	var brdStrBuilder strings.Builder
 
 	h, w := src.Dims()
@@ -55,7 +55,7 @@ func WriteSeedFile(seedPath string, src Plane) error {
 	return nil
 }
 
-func ParseSeedFile(seedPath string, dst PlaneManager) error {
+func ParseSeedFile(seedPath string, dst planeManager) error {
 	h, w := dst.Dims()
 
 	if h <= 0 {
